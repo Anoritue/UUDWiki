@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sortable & Searchable Table</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style type="text/css">
+    /* Crucial .tg class styles */
+    .tg  {border-collapse:collapse;border-spacing:0;}
+	.tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+	  overflow:hidden;padding:11px 7px;word-break:normal;}
+	.tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+	  font-weight:normal;overflow:hidden;padding:11px 7px;word-break:normal;}
+	.tg .tg-2scq{border-color:#000000;color:#f56b00;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-kucp{border-color:#000000;color:#FFCE93;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-micp{border-color:#000000;color:#5f11f1;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-925r{border-color:#000000;color:#ffc702;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-18eh{border-color:#000000;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-9wq8{border-color:inherit;text-align:center;vertical-align:middle}
+	.tg .tg-wfub{border-color:#000000;color:#329a9d;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-dynd{border-color:#000000;color:#FB0000;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-w9tl{border-color:#000000;color:#5AEF54;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-t7xl{border-color:#000000;color:#5F11F1;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-jy8d{border-color:#000000;color:#c0c0c0;text-align:center;vertical-align:middle}
+	.tg .tg-d92k{border-color:#000000;color:#96fffb;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-b12r{border-color:#000000;color:#F8FF00;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-odlx{border-color:#000000;color:#000000;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-84h1{border-color:#000000;color:#F7420A;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-hys3{border-color:#000000;color:#f8ff00;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-cvm7{border-color:#000000;color:#FFC702;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-8kd3{border-color:#000000;font-size:18px;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-xq62{border-color:#000000;color:#FE0000;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-23fv{border-color:#000000;color:#6ef41d;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-xwyw{border-color:#000000;text-align:center;vertical-align:middle}
+	.tg .tg-5y4s{border-color:#000000;color:#7e0ff3;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-o4p7{border-color:#000000;color:#6EF41D;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-9iwc{border-color:#000000;color:#7E0FF3;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-g8fu{border-color:#000000;color:#fe0000;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-dal0{border-color:#000000;color:#96FFFB;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-8orb{border-color:#000000;color:#ffce93;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-vb4x{border-color:#000000;color:#4370F4;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-qh4s{border-color:#000000;color:#F566E7;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-1jwh{border-color:#000000;color:#4370f4;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-ercs{border-color:#000000;color:#f566e7;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-f7tz{border-color:#000000;color:#5aef54;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-tg9l{border-color:#000000;color:#FD6864;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-byjd{border-color:#000000;color:#fd6864;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-pgja{border-color:#000000;color:#F56B00;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-lnrh{border-color:#000000;color:#329A9D;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-a315{border-color:#000000;color:#FFF;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-htaz{border-color:#000000;color:#EFE68F;font-weight:bold;text-align:center;vertical-align:middle}
+	.tg .tg-dti3{border-color:#000000;color:#efe68f;font-weight:bold;text-align:center;vertical-align:middle}
+    /* Dark theme customization */
+    body {
+      background: #23272e;
+      color: #f0f4f8;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    .center-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #searchInput {
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      font-size: 1em;
+      width: 320px;
+      max-width: 95vw;
+      border: 1px solid #454c56;
+      border-radius: 4px;
+      background: #323844;
+      color: #fff;
+      outline: none;
+      transition: border 0.2s;
+      box-sizing: border-box;
+    }
+    #searchInput:focus {
+      border-color: #7289da;
+    }
+    .table-responsive {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      overflow-x: auto;
+      background: none;
+      border-radius: 8px;
+      scrollbar-color: #444 #2d313a;
+      scrollbar-width: thin;
+      /* Hide scrollbar on desktop by default */
+    }
+    .tg {
+      background: #282c34;
+      color: #f0f4f8;
+      margin-top: 8px;
+      margin-bottom: 8px;
+      width: 100%;
+      min-width: 600px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+      border-radius: 8px 8px 0 0;
+    }
+    .tg th, .tg td {
+      border-color: #454c56;
+    }
+    .tg th {
+      background: #353b45;
+      color: #f6f7f9;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+    .tg th.nosort {
+      cursor: default;
+      color: #b0b3ba;
+      background: #353b45;
+    }
+    .tg th.sort-asc, .tg th.sort-desc {
+      background: #3b4252;
+      color: #80cbc4;
+    }
+    .tg tr {
+      background: #282c34;
+      transition: background 0.18s;
+    }
+    .tg tbody tr:hover {
+      background: #333842;
+    }
+    th.sort-asc::after { content: " ▲"; font-size: 12px; }
+    th.sort-desc::after { content: " ▼"; font-size: 12px; }
+    tr.hidden { display: none; }
+
+    /* Responsive adjustments */
+    @media (max-width: 1000px) {
+      .tg {
+        min-width: 560px;
+      }
+    }
+    @media (max-width: 700px) {
+      .tg {
+        min-width: 420px;
+        font-size: 13px;
+      }
+    }
+    @media (max-width: 600px) {
+      .center-container {
+        padding: 4px;
+      }
+      .table-responsive {
+        max-width: 100vw;
+        padding: 0 0px;
+      }
+      #searchInput {
+        width: 98vw;
+        min-width: 0;
+      }
+      .tg {
+        min-width: 350px;
+        font-size: 12px;
+        margin-bottom: 0;
+        box-shadow: none;
+      }
+      /* Show horizontal scrollbar for small screens (phone) only */
+      .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    /* Custom scrollbar for dark background only on .table-responsive */
+    .table-responsive::-webkit-scrollbar {
+      height: 9px;
+    }
+    .table-responsive::-webkit-scrollbar-thumb {
+      background: #383c4a;
+      border-radius: 8px;
+    }
+    .table-responsive::-webkit-scrollbar-track {
+      background: #21242a;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="center-container">
+    <input type="text" id="searchInput" placeholder="Search in table...">
+    <div class="table-responsive">
+      <table id="myTable" class="tg">
+        <thead>
+          <tr>
+			<th class="tg-8kd3">#</th>
+			<th class="tg-8kd3">Main Arc*</th>
+			<th class="tg-8kd3">Title</th>
+			<th class="tg-8kd3">Uploader</th>
+			<th class="tg-8kd3">Date</th>
+		  </tr></thead>
+		<tbody>
+		  <tr>
+			<td class="tg-18eh">1</td>
+			<td class="tg-xq62">The Exploit Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/wG9dbWNsems" target="_blank" rel="noopener noreferrer">How to Destroy The Unstable SMP</a></td>
+			<td class="tg-23fv"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Apr 21,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">2</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/soYelcGVPac" target="_blank" rel="noopener noreferrer">This Button Destroys the World</a></td>
+			<td class="tg-23fv">Parrot</td>
+			<td class="tg-xwyw">Apr 27,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">3</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/s4Qm81fKfyk" target="_blank" rel="noopener noreferrer">Breaking Into Minecraft's Most Illegal Vault</a></td>
+			<td class="tg-5y4s">Wemmbu</td>
+			<td class="tg-xwyw">May 4,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">4</td>
+			<td class="tg-xq62">The Exploit Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/E5jfdzB6RnY" target="_blank" rel="noopener noreferrer">How I Stole 10,356,000 Duped Items</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">May 13,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">5</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/J0Jj6A72OoE" target="_blank" rel="noopener noreferrer">I Uncovered Minecraft's Greatest Secret</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">May 17,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">6</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/o8ocybrrdfw" target="_blank" rel="noopener noreferrer">It's Impossible to Catch this Player</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">May 25,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">7</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/6dtNsa-MGs8" target="_blank" rel="noopener noreferrer">I Broke into Minecraft's Most Secure Prison</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Jun 9,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">8</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/wbTIN42an0o" target="_blank" rel="noopener noreferrer">I Created Minecraft's Greatest Civilisation</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jun 15,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">9</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/VSI12NnAnAY" target="_blank" rel="noopener noreferrer">I Got Hunted by Minecraft's Deadliest Players</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Jun 30,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">10</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Why I Destroyed the Unstable SMP</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jul 8,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">11</td>
+			<td class="tg-g8fu">The Exploit Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/KyLqZkfv3BU" target="_blank" rel="noopener noreferrer">I Bankrupted Minecraft's Richest Civilisation</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Jul 19,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">12</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/ybh0HAC88MA" target="_blank" rel="noopener noreferrer">It's Imposibble to Find this Player</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Jul 22,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">13</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/3N712OoF_FY" target="_blank" rel="noopener noreferrer">Unstable SMP: The PrinceZam Empire War</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jul 29,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">14</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/olL0XFoPRZk" target="_blank" rel="noopener noreferrer">Escaping The Proton: Minecraft's Most Secure Prison</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Aug 17,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">15</td>
+			<td class="tg-kucp">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/76GgWa0Lb-E" target="_blank" rel="noopener noreferrer">How i Escaped Miencraft's Largest Prison</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Aug 30,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">16</td>
+			<td class="tg-dal0">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/93n-NH9mEL8" target="_blank" rel="noopener noreferrer">I Built Minecraft's Safest Civilisation</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Sep 9,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">17</td>
+			<td class="tg-8orb">The PrinceZam Empire Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/EAzylenTscQ" target="_blank" rel="noopener noreferrer">How I Solved Minecraft's Largest Escape Room</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Sep 27,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">18</td>
+			<td class="tg-dal0">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/ZeTQAuvjFLQ" target="_blank" rel="noopener noreferrer">I Survived Minecraft's Most Corrupt City</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Oct 2,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">19</td>
+			<td class="tg-dal0">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/TcEPha03_WE" target="_blank" rel="noopener noreferrer">I Got Hunted by the Minecraft Mafia</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Oct 5,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">20</td>
+			<td class="tg-dal0">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/haxHwlvEN5g" target="_blank" rel="noopener noreferrer">I Discovered a Minecraft Sky Civilisation</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Oct 30,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">21</td>
+			<td class="tg-dal0">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/r_zCM4ueMAY" target="_blank" rel="noopener noreferrer">The Search for Minecraft's Far Lands</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Nov 4,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">22</td>
+			<td class="tg-dal0">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/Ss5ggp8Ij14" target="_blank" rel="noopener noreferrer">I Infiltrated The Minecraft Mafia</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Nov 18,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">23</td>
+			<td class="tg-dal0">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/YPExvQkv_iI" target="_blank" rel="noopener noreferrer">I Mastered Minecraft Combat</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Dec 4,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">24</td>
+			<td class="tg-dal0">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/AUcJWUH4d1E" target="_blank" rel="noopener noreferrer">Unstable SMP: The First War</a><br></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Dec 7,<br>2024</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">25</td>
+			<td class="tg-dal0">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/ZBxGfg91HEY" target="_blank" rel="noopener noreferrer">Unstable SMP: Doomsday</a><br></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Jan 21,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">26</td>
+			<td class="tg-dal0">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/CpNP39w2hEk" target="_blank" rel="noopener noreferrer">Unstable SMP: The Mafia</a><br></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jan 21.<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">27</td>
+			<td class="tg-d92k">The Invisible Mafia Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/x9-V64fR9sU" target="_blank" rel="noopener noreferrer">The End of the Minecraft Mafia</a><br></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Jan 30,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">28</td>
+			<td class="tg-vb4x">The Pirate Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/MXD53PF5nvY" target="_blank" rel="noopener noreferrer">Unstable SMP: After The Mafia</a><br></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Feb 2,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">29</td>
+			<td class="tg-odlx">The Director Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/TtVKfqquGwA" target="_blank" rel="noopener noreferrer">I Got Hunted by the World's Best Minecraft Player</a><br></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Feb 17,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">30</td>
+			<td class="tg-vb4x">The Pirate Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/9-LyPLUoX-o" target="_blank" rel="noopener noreferrer">Unstable SMP: The Eggchan Empire</a><br></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Feb 27,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">31</td>
+			<td class="tg-odlx">The Director Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/kkd96ca-U2Q" target="_blank" rel="noopener noreferrer">I Got Hunted by a Minecraft Redstone Genius</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Mar 9,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">32</td>
+			<td class="tg-qh4s">The Secret Base Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/U7TCIEmotdI" target="_blank" rel="noopener noreferrer">I Spent 100 Days Hidden in a Secret Minecraft Base...</a><br></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Mar 12,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">33</td>
+			<td class="tg-vb4x">The Pirate Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/29tLMMQ6YCc" target="_blank" rel="noopener noreferrer">I Explored A Deserted Minecraft Civilisation</a><br></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Mar 14,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">34</td>
+			<td class="tg-odlx">The Director Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/4JyJCTNUEAc" target="_blank" rel="noopener noreferrer">I Got Hunted by Minecraft Bounty Hunters</a><br></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Mar 29,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">35</td>
+			<td class="tg-qh4s">The Secret Base Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/3BrIBpcl6ps" target="_blank" rel="noopener noreferrer">I Survived 100 Days Inside a Hidden Base</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Apr 8,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">36</td>
+			<td class="tg-1jwh">The Pirate Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Explored an</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Abandoned</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">MinecraftCivilisation</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Apr 21,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">37</td>
+			<td class="tg-qh4s">The Secret Base Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">100 Days Hidden</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">in a Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Chunk Base</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Apr 26,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">38</td>
+			<td class="tg-t7xl">The Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">How I SURVIVED</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">May 3,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">39</td>
+			<td class="tg-18eh">—</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Became</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Immortal on</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minercaft SMP</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">May 3,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">40</td>
+			<td class="tg-odlx">The Director Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Got Hunted</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">by a Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Hacker</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">May 4,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">41</td>
+			<td class="tg-w9tl">The Toxic War Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">SOLO Player vs</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Toxic Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Team</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">May 17,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">42</td>
+			<td class="tg-t7xl">The Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">How I HUNTED</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">May 20,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">43</td>
+			<td class="tg-t7xl">The Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">How I DESTROYED</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">May 28,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">44</td>
+			<td class="tg-ercs">The Secret Base Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">100 Days</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">TRAPPED in a</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft Void</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Base</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">May 28,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">45</td>
+			<td class="tg-odlx">The Director Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Hunting a</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Player Who</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Doesn't Exist</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">May 31,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">46</td>
+			<td class="tg-w9tl">The Toxic War Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">SOLO Player VS</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Toxic Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Clan</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Jun 1,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">47</td>
+			<td class="tg-t7xl">The Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">How I SAVED a</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Hardcore Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">SMP</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jun 6,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">48</td>
+			<td class="tg-f7tz">The Toxic War Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">SOLO Player VS</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Toxic Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Civilisation</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Jun 12,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">49</td>
+			<td class="tg-t7xl">The Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">How I SURVIVED</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Tourtament</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jun 25,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">50</td>
+			<td class="tg-odlx">The Director Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Escaping Paragon:</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">The Perfect</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft Prison</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Jun 28,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">51</td>
+			<td class="tg-18eh">—</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Dominating</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft's</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Deadliest PVP</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Tourtament</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Jun 28,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">52</td>
+			<td class="tg-tg9l">The Betrayal Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">SOLO Player VS</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft Bounty</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Hunters</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Jul 4,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">53</td>
+			<td class="tg-t7xl">The Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Explored Beyond</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">the Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Farlands</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jul 8,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">54</td>
+			<td class="tg-t7xl">The Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Explored Beyond</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">the Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Fartherlands</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jul 15,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">55</td>
+			<td class="tg-tg9l">The Betrayal Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Got REVENGE</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">on a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Jul 16,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">56</td>
+			<td class="tg-18eh">—</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">1017 Players VS</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Hardcore Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">SMP…</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Jul 22,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">57</td>
+			<td class="tg-tg9l">The Betrayal Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Almost DIED</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">on a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Jul 23,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">58</td>
+			<td class="tg-t7xl">The Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Explored to</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">the END of the</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft Farlands</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jul 26,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">59</td>
+			<td class="tg-byjd">The Betrayal Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Got BETRAYED</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">on a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Jul 31,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">60</td>
+			<td class="tg-t7xl">The Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Explored Beyond</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">the Minecraft Void</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Aug 7,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">61</td>
+			<td class="tg-18eh">—</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Unstable SMP:</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">The Great Farm War</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Aug 12,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">62</td>
+			<td class="tg-b12r">The Treasure Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Joined The World's</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Largest Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Server</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Aug 14,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">63</td>
+			<td class="tg-18eh"><br>—</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">1000 Players Hunt</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Me in Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Aug 17,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">64</td>
+			<td class="tg-pgja">Skill VS Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">SOLO Player</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">VS Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Aug 20,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">65</td>
+			<td class="tg-micp">The Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Orbital Strike</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Cannon vs</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Unstable SMP</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Aug 21,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">66</td>
+			<td class="tg-pgja">Skill VS Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Became Powerful</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">on a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Aug 30,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">67</td>
+			<td class="tg-b12r">The Treasure Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">The Search for</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft's Lost</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Kingdom</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Sep 5,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">68</td>
+			<td class="tg-pgja">Skill VS Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Hunting a Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Player Who Went</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Missing</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Sep 9,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">69</td>
+			<td class="tg-lnrh">The BAT Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Survived as a</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Hardcore Assasin</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Sep 12,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">70</td>
+			<td class="tg-a315">The Fake Identity Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Faked my Death</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">on a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Sep 13,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">71</td>
+			<td class="tg-a315">The Fake Identity Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Secretly Joined</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">My Enemy's</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Miencraft Team</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Sep 20,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">72</td>
+			<td class="tg-pgja">Skill VS Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Hunting a</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft Player</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Who Disappeared</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Sep 22,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">73</td>
+			<td class="tg-b12r">The Treasure Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">The Search</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">for Minecraft's</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Sunken Empire</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Sep 24,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">74</td>
+			<td class="tg-a315">The Fake Identity Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">How I "DIED"</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">on a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-9wq8">Sep 27,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">75</td>
+			<td class="tg-pgja">Skill VS Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">SOLO Player VS</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft's</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Deadliest Faction</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Oct 6,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">76</td>
+			<td class="tg-a315">The Fake Identity Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Escaped</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft's</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Forgotten Dimension</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Oct 7,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">77</td>
+			<td class="tg-18eh">—</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">100% Invisibility</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Exploit VS Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">SMP</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Oct 9,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">78</td>
+			<td class="tg-b12r">The Treasure Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">The Hunt for</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft's</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Deadliest Vault</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Oct 12,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">79</td>
+			<td class="tg-a315">The Fake Identity Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Got Impersonated</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">on a Hardcore</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Minecraft SMP</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Oct 14,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">80</td>
+			<td class="tg-pgja">Skill VS Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">100 Players</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">VS Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Combat Master</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Oct 18,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">81</td>
+			<td class="tg-a315">The Fake Identity Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Got Hunted</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">by Minecraft's</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Smartest Player</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Oct 22,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">82</td>
+			<td class="tg-pgja">Skill VS Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Hunting a Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Player Who Faked</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">His Death</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Oct 26,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">83</td>
+			<td class="tg-lnrh">The BAT Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Trapping Secret</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Bases on a</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Hardcore SMP…</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Oct 27,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">84</td>
+			<td class="tg-b12r">The Treasure Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/K8W0J7SzuZ8" target="_blank" rel="noopener noreferrer">The Search For Wemmbu</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Oct 27,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">85</td>
+			<td class="tg-a315">The Fake Identity Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">2 Minecraft Pros</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">VS 1000 Players</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Nov 1,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">86</td>
+			<td class="tg-2scq">Skill VS Power Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">1000 Hunters</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">VS Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Combat Master</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Nov 8,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">87</td>
+			<td class="tg-hys3">The Treasure Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Finidng the Tomb</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">of the Minecraft</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Mafia</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Nov 15,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">88</td>
+			<td class="tg-lnrh">The BAT Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Got Hunted</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">by Minecraft's</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">Deadliest Stalkers…</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Nov 18,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">89</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">I Got Exiled from</a> <a href="https://youtu.be/_qc8ZF2KyeQ" target="_blank" rel="noopener noreferrer">the Unstable SMP</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Nov 22,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">90</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/FET2iLvAeQQ" target="_blank" rel="noopener noreferrer">I Became a Prisoner on the Unstable SMP</a><br></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Nov 22,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">91</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/IfLcuflwJVc" target="_blank" rel="noopener noreferrer">I Became WANTED on the Unstable SMP</a><br></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Nov 28,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">92</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/JzOZVD8z7YM" target="_blank" rel="noopener noreferrer">Escaping Prison on the Unstable SMP</a><br></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Nov 29,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">93</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/KgsTBDRttPg" target="_blank" rel="noopener noreferrer">I Got Hunted By the Minecraft LAW</a><br></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Dec 6,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">94</td>
+			<td class="tg-htaz">The Election Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/Oa0tqKHb4VA" target="_blank" rel="noopener noreferrer">Unstable SMP: The First King</a><br></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Dec 8,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">95</td>
+			<td class="tg-lnrh">The BAT Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/rmaDqwFVD0I" target="_blank" rel="noopener noreferrer">I Almost Got BANNED from the Unstable SMP...</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Dec 9,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">96</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/_486dPklBLU" target="_blank" rel="noopener noreferrer">I Secretly Got Trained By My Minecraft Killer</a><br></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Dec 12,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">97</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/HNnqJmlLR_w" target="_blank" rel="noopener noreferrer">I Explored the Minecraft Great Sea</a><br></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Dec 15,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">98</td>
+			<td class="tg-lnrh">The BAT Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/3WzeGqQIqWA" target="_blank" rel="noopener noreferrer">My Best Friend Died on the Unstable SMP</a><br></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Dec 19,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">99</td>
+			<td class="tg-htaz">The Election Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/CaTr9k9nb5E" target="_blank" rel="noopener noreferrer">I Ran for King on the Unstable SMP</a><br></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Dec 24,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">100</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/GbOiO6aNz5A" target="_blank" rel="noopener noreferrer">I Secretly Teamed With My Miencraft Killer</a><br></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Dec 26,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">101</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/s0UdN6baK2c" target="_blank" rel="noopener noreferrer">Unstable SMP: The Battle for The Great Sea</a><br></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Dec 28,<br>2025</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">102</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/Wcgk8gEV334" target="_blank" rel="noopener noreferrer">I Got Trained By a Minecraft Spear Master</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Jan 8,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">103</td>
+			<td class="tg-htaz">The Election Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/FW095YeIhmU" target="_blank" rel="noopener noreferrer">I Survived the Unstable SMP Purge</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Jan 15,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">104</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/D7hmj_cT-Qk" target="_blank" rel="noopener noreferrer">I Got Trained By The World's Best Minecraft Player</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Jan 20,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">105</td>
+			<td class="tg-lnrh">The BAT Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/65jnkBVYfqA" target="_blank" rel="noopener noreferrer">Breaking Hardcore Minecraft to Get Revenge</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Jan 21,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">106</td>
+			<td class="tg-htaz">The Election Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/Udk48Sm60yE" target="_blank" rel="noopener noreferrer">2 Minecraft Pros VS 1000 Hunters</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Jan 24,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">107</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/CU2HOhS9yOo" target="_blank" rel="noopener noreferrer">I Became a Minecraft Killer</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jan 25,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">108</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/4hJr0kmjKlo" target="_blank" rel="noopener noreferrer">I Explored the Minecraft Farlands</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Jan 31,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">109</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/AjhaNdGsoFE" target="_blank" rel="noopener noreferrer">I Got Trained By a Minecraft TNT Master</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Feb 2,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">110</td>
+			<td class="tg-wfub">The BAT Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/spXJwMbHZSw" target="_blank" rel="noopener noreferrer">Miencraft Trapper VS 1000 Players</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Feb 5,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">111</td>
+			<td class="tg-925r">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/CLm57ZHTJvQ" target="_blank" rel="noopener noreferrer">Minecraft Pro VS 1000 Players</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Feb 7,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">112</td>
+			<td class="tg-dti3">The Election Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/2WusTNLmBpE" target="_blank" rel="noopener noreferrer">I Became King of the Unstable SMP</a></td>
+			<td class="tg-o4p7">Parrot</td>
+			<td class="tg-xwyw">Feb 10,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">113</td>
+			<td class="tg-lnrh">The BAT Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/xDypUdR_8d0" target="_blank" rel="noopener noreferrer">4 Minecraft Pros VS 2500 Players</a></td>
+			<td class="tg-dynd"><span style="color:#FB0000">S</span><span style="color:#FE7E00">p</span><span style="color:#A9D400">o</span><span style="color:#3DFE3B">k</span><span style="color:#00FAEB">e</span></td>
+			<td class="tg-xwyw">Feb 12,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">114</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/f_aRA-KcTQs" target="_blank" rel="noopener noreferrer">Unstable SMP: The LAW</a></td>
+			<td class="tg-9iwc">Wemmbu</td>
+			<td class="tg-xwyw">Feb 14,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">115</td>
+			<td class="tg-cvm7">The Kings Arc</td>
+			<td class="tg-jy8d"><a href="https://youtu.be/YPWMMa4XxLs" target="_blank" rel="noopener noreferrer">2500 Players VS Minecraft Combat Master</a></td>
+			<td class="tg-84h1">Flame</td>
+			<td class="tg-xwyw">Feb 16,<br>2026</td>
+		  </tr>
+		  <tr>
+			<td class="tg-18eh">116</td>
+			<td class="tg-18eh"></td>
+			<td class="tg-jy8d"></td>
+			<td class="tg-18eh"></td>
+			<td class="tg-xwyw"></td>
+		  </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    // Sorting functionality
+    function setSortListeners() {
+      // Find the idx of "Date" header and add class "nosort" to it.
+      const ths = document.querySelectorAll('#myTable th');
+      let dateIdx = -1;
+      ths.forEach((th, idx) => {
+        if (th.textContent.trim().toLowerCase() === "date") {
+          dateIdx = idx;
+          th.classList.add('nosort');
+        }
+      });
+      ths.forEach((th, idx) => {
+        // only add onclick if not the "Date" column
+        if (idx !== dateIdx) {
+          th.onclick = function() {
+            let table = th.closest("table");
+            let tbody = table.querySelector("tbody");
+            let rows = Array.from(tbody.querySelectorAll("tr"));
+            let hasAsc = th.classList.contains('sort-asc');
+            document.querySelectorAll('#myTable th').forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
+            th.classList.toggle('sort-asc', !hasAsc);
+            th.classList.toggle('sort-desc', hasAsc);
+            rows.sort((a, b) => {
+              let cellA = a.children[idx].textContent.trim();
+              let cellB = b.children[idx].textContent.trim();
+              let numA = parseFloat(cellA.replace(/[^0-9.\-]/g,'')), numB = parseFloat(cellB.replace(/[^0-9.\-]/g,''));
+              if (!isNaN(numA) && !isNaN(numB)) {
+                return hasAsc ? numB - numA : numA - numB;
+              } else {
+                return hasAsc
+                  ? cellB.localeCompare(cellA)
+                  : cellA.localeCompare(cellB);
+              }
+            });
+            rows.forEach(row => tbody.appendChild(row));
+          }
+        } else {
+          th.onclick = null;
+        }
+      });
+    }
+    // Rerun sorting listeners if headers might be dynamically updated (optional)
+    setSortListeners();
+
+    // Searching functionality
+    document.getElementById("searchInput").addEventListener("input", function() {
+      let filter = this.value.toLowerCase();
+      document.querySelectorAll('#myTable tbody tr').forEach(row => {
+        let text = row.textContent.toLowerCase();
+        row.classList.toggle('hidden', !text.includes(filter));
+      });
+    });
+  </script>
+</body>
+</html>
